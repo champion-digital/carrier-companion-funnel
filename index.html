@@ -1,0 +1,585 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Carrier Companion funnel walkthrough</title>
+<meta name="claude:search" content="An interactive, step-by-step walkthrough of a B2B marketing funnel told from one prospect's point of view: podcast, music and TV ads, a personalized postcard with a QR code, a personal landing page, a phone call, and retargeting until a meeting is booked. The viewer clicks through ten scenes, each with a photo and glass-card illustration, and a funnel rail tracks the stage. Styled like a clean light logistics software site with navy, sky blue and Archivo type.">
+<link rel="icon" href="img/mark.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:ital,wght@0,400;0,500;0,600;0,700;1,600;1,700&display=swap" rel="stylesheet">
+<style>
+:root{
+  color-scheme:light;
+  --ink:#141414;--navy:#0b1b33;--navy-2:#10243f;--sky:#6ed6ff;--sky-deep:#38bdf8;--ice:#dff3ff;
+  --paper:#f6f7f9;--white:#fff;--line:#e5e7eb;--mute:#94a3b8;--text:#393939;--text-2:#5b6470;
+  --green:#1f9a58;--amber:#d97a16;
+  --r:16px;--r-lg:24px;
+  --font:"Archivo","Inter",-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
+  --shadow-glass:0 1px 0 rgba(255,255,255,.6) inset,0 20px 50px -20px rgba(11,27,51,.35);
+}
+*{box-sizing:border-box;min-width:0}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:84px}
+body{margin:0;font:17px/1.5 var(--font);color:var(--text);background:var(--paper);-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+button{font:inherit;color:inherit}
+::selection{background:var(--sky);color:var(--navy)}
+.container{max-width:1240px;margin:0 auto;padding:0 24px}
+h1,h2,h3{margin:0;font-weight:400;letter-spacing:-.02em;color:var(--ink)}
+h1 em,h2 em{font-style:italic;font-weight:700}
+p{margin:0 0 1em}
+
+/* Nav */
+.nav{position:sticky;top:0;z-index:50;background:rgba(246,247,249,.8);backdrop-filter:saturate(180%) blur(14px);-webkit-backdrop-filter:saturate(180%) blur(14px);border-bottom:1px solid var(--line)}
+.nav .container{display:flex;align-items:center;justify-content:space-between;height:72px;gap:20px}
+.nav img{height:28px;width:auto}
+.nav .meta{display:flex;align-items:center;gap:18px;font-size:14px;font-weight:500;color:var(--text-2)}
+.nav .meta b{color:var(--ink);font-weight:600}
+@media(max-width:600px){.nav .meta .lbl{display:none}.nav img{height:24px}}
+
+/* Buttons */
+.btn{display:inline-flex;align-items:center;gap:10px;padding:15px 24px;min-height:48px;border:0;cursor:pointer;border-radius:999px;font-weight:600;font-size:15px;line-height:1;transition:transform .2s ease,background .2s ease,color .2s ease,box-shadow .2s ease}
+.btn:hover{transform:translateY(-1px)}
+.btn:focus-visible,.rail button:focus-visible,.back:focus-visible{outline:3px solid var(--sky-deep);outline-offset:3px}
+.btn-primary{background:var(--ink);color:var(--white)}
+.btn-primary:hover{background:var(--sky);color:var(--navy)}
+.btn-ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px #d4d8de}
+.btn-ghost:hover{box-shadow:inset 0 0 0 2px var(--sky);color:var(--navy)}
+.btn .arrow{transition:transform .2s ease}
+.btn:hover .arrow{transform:translateX(3px)}
+.btn[disabled]{pointer-events:none}
+.btn.busy{background:var(--sky);color:var(--navy)}
+.btn.busy .arrow{display:none}
+.btn .eq{display:none;gap:2px;align-items:flex-end;height:12px}
+.btn.busy .eq{display:inline-flex}
+.eq i{width:3px;background:currentColor;border-radius:2px;animation:eq .8s ease-in-out infinite}
+.eq i:nth-child(2){animation-delay:-.3s}.eq i:nth-child(3){animation-delay:-.55s}
+@keyframes eq{0%,100%{height:3px}50%{height:12px}}
+
+/* Walkthrough */
+.walk{padding:clamp(28px,4vw,56px) 0 0}
+.grid{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:clamp(28px,5vw,72px);align-items:center;min-height:calc(100vh - 72px - 150px)}
+@media(max-width:900px){.grid{grid-template-columns:minmax(0,1fr);min-height:0}.copy{order:2}}
+.copy{position:relative}
+.step{display:none}
+.step.on{display:block;animation:rise .5s ease both}
+@keyframes rise{from{opacity:0;transform:translateY(10px)}to{opacity:1;transform:none}}
+.eyebrow{display:inline-flex;gap:10px;align-items:center;font-size:12px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--sky-deep);margin-bottom:20px}
+.eyebrow .n{color:var(--mute)}
+.step h1{font-size:clamp(38px,4.6vw,66px);line-height:1;max-width:11ch}
+.step .lede{font-size:clamp(17px,1.45vw,20px);line-height:1.55;color:var(--text-2);max-width:34em;margin:24px 0 32px}
+.step .lede p:last-child{margin:0}
+.actions{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.back{background:none;border:0;cursor:pointer;color:var(--text-2);font-size:14px;font-weight:600;padding:12px 6px;min-height:44px;border-radius:8px}
+.back:hover{color:var(--sky-deep)}
+.back[hidden]{display:none}
+
+/* Stage */
+.stage{position:relative;aspect-ratio:5/4;border-radius:var(--r-lg);overflow:hidden;background:#EEF2F6;box-shadow:0 1px 2px rgba(11,27,51,.06),0 30px 60px -30px rgba(11,27,51,.35)}
+@media(max-width:900px){.stage{aspect-ratio:auto;height:min(40vh,72vw);min-height:240px}}
+@media(max-width:520px){.stage{height:min(40vh,110vw)}}
+@media(max-width:900px){.step h1{font-size:clamp(30px,7vw,44px)}.step .lede{margin:14px 0 20px}.eyebrow{margin-bottom:12px}.walk{padding-top:16px}}
+.scene{position:absolute;inset:0;opacity:0;visibility:hidden;transition:opacity .6s ease,visibility 0s linear .6s}
+.scene.on{opacity:1;visibility:visible;transition:opacity .6s ease}
+.scene>.bg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;transform:scale(1.04);transition:transform 8s ease}
+.scene.on>.bg{transform:scale(1)}
+.scene .shade{position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,27,51,0) 35%,rgba(11,27,51,.45) 100%)}
+
+.glass{position:absolute;background:rgba(255,255,255,.86);backdrop-filter:blur(18px) saturate(160%);-webkit-backdrop-filter:blur(18px) saturate(160%);border:1px solid rgba(255,255,255,.75);border-radius:14px;box-shadow:var(--shadow-glass);padding:16px 18px;color:var(--text)}
+.k{font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute);margin-bottom:6px}
+.v{font-size:17px;font-weight:600;color:var(--navy);letter-spacing:-.01em;line-height:1.25}
+.s{font-size:13px;color:var(--text-2);margin-top:4px;line-height:1.4}
+.ok,.warn{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;margin-top:8px}
+.ok{color:var(--green)}.warn{color:var(--amber)}
+.float{animation:float 9s ease-in-out infinite}
+.float.d2{animation-delay:-3s}.float.d3{animation-delay:-6s}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-7px)}}
+.tag{position:absolute;display:inline-flex;align-items:center;gap:8px;padding:9px 14px;border-radius:999px;background:var(--navy);color:var(--white);font-size:13px;font-weight:600;opacity:0;transform:translateY(8px);transition:opacity .4s ease .2s,transform .4s ease .2s}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%;background:var(--sky)}
+.played .tag,.tag.show{opacity:1;transform:none}
+
+/* 1 · Jason */
+.s1 .id{left:6%;top:8%;width:min(300px,62%);display:flex;gap:14px;align-items:center}
+.avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--sky);display:grid;place-items:center;font-weight:700;letter-spacing:.02em}
+.s1 .head{right:6%;top:40%;width:min(250px,52%)}
+.s1 .shop{left:10%;bottom:8%;width:min(240px,52%)}
+
+/* players */
+.player{width:min(340px,80%)}
+.player .row{display:flex;gap:14px;align-items:center}
+.art{flex:none;width:56px;height:56px;border-radius:10px;background:var(--navy);display:grid;place-items:center;color:var(--sky);overflow:hidden;position:relative}
+.art svg{width:26px;height:26px}
+.prog{height:4px;background:rgba(11,27,51,.12);border-radius:4px;margin-top:14px;overflow:hidden}
+.prog i{display:block;height:100%;width:22%;background:var(--navy);border-radius:4px}
+.played .prog i{width:100%;background:var(--sky-deep);transition:width 2.6s linear}
+.times{display:flex;justify-content:space-between;font-size:11px;color:var(--mute);margin-top:6px;font-variant-numeric:tabular-nums}
+.swap .b{display:none}
+.played .swap .a{display:none}.played .swap .b{display:block}
+.adlabel{display:inline-block;font-size:10px;font-weight:700;letter-spacing:.1em;text-transform:uppercase;background:var(--sky);color:var(--navy);border-radius:4px;padding:2px 6px;margin-right:6px;vertical-align:2px}
+
+.s2 .player{left:6%;bottom:8%}
+.s2 .tag{right:6%;top:8%}
+.s3 .player{right:6%;top:8%}
+.s3 .tag{left:6%;bottom:8%}
+.tracks{margin-top:12px;border-top:1px solid rgba(11,27,51,.08)}
+.tracks div{display:flex;justify-content:space-between;gap:10px;font-size:13px;padding:8px 0;border-bottom:1px solid rgba(11,27,51,.08);color:var(--text-2)}
+.tracks .ad{display:none;color:var(--navy);font-weight:600}
+.played .tracks .ad{display:flex;animation:rise .4s ease both}
+.url{display:none;margin-top:12px;padding:12px 14px;border-radius:10px;background:var(--navy);color:var(--white);font-weight:600;font-size:clamp(15px,1.6vw,19px);letter-spacing:-.01em}
+.url span{color:var(--sky)}
+.played .url{display:block;animation:rise .5s ease .5s both}
+
+/* 4 · TV */
+.s4{background:radial-gradient(80% 60% at 80% 100%,rgba(217,122,22,.18),transparent 60%),radial-gradient(90% 80% at 50% 30%,#16304f,var(--navy) 70%)}
+.tv{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:78%;aspect-ratio:16/9;border-radius:12px;background:#05090f;padding:1.6%;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
+.tv::after{content:"";position:absolute;left:38%;right:38%;bottom:-7%;height:4%;border-radius:0 0 8px 8px;background:#05090f}
+.screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#2a3f5c,#141e2e)}
+.screen .show{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:opacity .5s}
+.screen .ad{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.screen .ad img{width:100%;height:100%;object-fit:cover}
+.screen .ad .glass{left:6%;bottom:9%;padding:10px 14px}
+.screen .ad .glass img{height:18px;width:auto}
+.screen .ad .brk{position:absolute;right:4%;top:6%;font-size:10px;font-weight:700;letter-spacing:.12em;text-transform:uppercase;background:rgba(11,27,51,.75);color:var(--white);padding:4px 8px;border-radius:4px}
+.played .screen .ad{opacity:1}
+.played .screen .show{opacity:0}
+.s4 .tag{left:50%;bottom:7%;transform:translate(-50%,8px);background:var(--sky);color:var(--navy)}
+.s4 .tag::before{background:var(--navy)}
+.s4.played .tag{transform:translate(-50%,0)}
+
+/* 5 · Two weeks */
+.s5{background:var(--white)}
+.cal{position:absolute;left:6%;right:6%;top:7%;bottom:24%;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));grid-template-rows:auto 1fr 1fr;gap:8px}
+.cal .dow{font-size:11px;font-weight:600;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);text-align:center}
+.day{border:1px solid var(--line);border-radius:12px;padding:6px;display:flex;flex-direction:column;gap:4px;background:var(--paper)}
+.day b{font-size:11px;color:var(--text-2);font-weight:600}
+.day{overflow:hidden}
+.day .ics{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:3px;margin-top:auto}
+.day .ic{width:auto;height:auto;aspect-ratio:1;border-radius:5px}
+.ic{width:clamp(14px,2vw,22px);height:clamp(14px,2vw,22px);border-radius:6px;display:grid;place-items:center;opacity:0;transform:scale(.6)}
+.ic svg{width:70%;height:70%}
+.ic.p{background:var(--navy);color:var(--sky)}.ic.m{background:var(--sky);color:var(--navy)}.ic.t{background:var(--ice);color:var(--navy)}
+.s5.on .ic{animation:pop .35s ease both}
+@keyframes pop{to{opacity:1;transform:none}}
+.legend5{position:absolute;left:6%;right:6%;bottom:7%;display:flex;flex-wrap:wrap;gap:10px}
+.chip{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:999px;background:var(--paper);border:1px solid var(--line);font-size:13px;font-weight:600;color:var(--navy)}
+.chip .ic{opacity:1;transform:none;width:18px;height:18px;border-radius:5px}
+.chip.dk{background:var(--navy);color:var(--white);border-color:var(--navy)}
+.chip.dk i{width:8px;height:8px;border-radius:50%;background:var(--sky)}
+
+/* 6 · Postcard */
+.s6{background:linear-gradient(160deg,#e9edf2,#d7dee6)}
+.env{position:absolute;border-radius:6px;background:#fbfbfa;box-shadow:0 10px 30px -14px rgba(11,27,51,.35);padding:12px 14px;font-size:10px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
+.env.e1{left:4%;top:7%;width:46%;height:30%;transform:rotate(-6deg)}
+.env.e2{left:9%;top:12%;width:46%;height:30%;transform:rotate(3deg)}
+.env .lines{margin-top:12px;display:grid;gap:6px}
+.env .lines i{display:block;height:5px;border-radius:3px;background:#e6e9ee}
+.card-f,.card-b{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(11,27,51,.5);background:var(--white)}
+.card-f{left:6%;top:34%;width:54%;aspect-ratio:3/2;transform:rotate(-3deg)}
+.card-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.card-f .to{position:absolute;left:6%;bottom:8%;padding:10px 12px}
+.card-f .to .v{font-size:clamp(12px,1.3vw,15px)}
+.card-f .to .s{font-size:clamp(10px,1vw,12px);margin:0}
+.card-f .logo{position:absolute;left:6%;top:9%;height:clamp(14px,1.8vw,20px);width:auto}
+.card-b{right:6%;top:12%;width:42%;aspect-ratio:2/3;transform:rotate(4deg);padding:8% 8% 6%;display:flex;flex-direction:column;gap:10px}
+.card-b .v{font-size:clamp(13px,1.4vw,17px)}
+.qr{position:relative;width:78%;aspect-ratio:1;margin:auto auto 0;padding:6%;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.qr svg{width:100%;height:100%;display:block}
+.qr .scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--sky-deep);box-shadow:0 0 18px 4px rgba(56,189,248,.6);opacity:0}
+.played .qr .scan{animation:scan 1.3s ease-in-out 2 both}
+@keyframes scan{0%{top:4%;opacity:1}50%{top:94%;opacity:1}100%{top:4%;opacity:1}}
+.card-b .only{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep);text-align:center}
+
+/* 7 · Landing page */
+.s7{background:linear-gradient(160deg,var(--ice),#c9e6f7)}
+.browser{position:absolute;left:5%;right:5%;top:5%;bottom:5%;border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 30px 60px -24px rgba(11,27,51,.45);display:flex;flex-direction:column}
+.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#d4d8de}
+.addr{flex:1;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.page{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4%;padding:4% 5%;align-content:start}
+.page .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-bottom:2%}
+.page .top img{height:clamp(14px,1.7vw,20px);width:auto}
+.page .hi{grid-column:1/-1;font-size:clamp(16px,1.9vw,26px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-bottom:4%}
+.page .hi em{font-style:italic;font-weight:700}
+.vid{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--navy)}
+.vid img{width:100%;height:100%;object-fit:cover;opacity:.85}
+.vid .pl{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--navy);box-shadow:0 8px 20px -6px rgba(0,0,0,.4);transition:transform .3s}
+.vid .vp{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--sky)}
+.s7.demo .vid .pl{transform:scale(0)}
+.s7.demo .vid .vp{width:100%;transition:width 2.4s linear}
+.more{font-size:clamp(11px,1.1vw,13px);font-weight:600;color:var(--navy);margin-top:8px}
+.form{display:grid;gap:5px;align-content:start}
+.fld{border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--paper)}
+.fld span{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
+.fld b{font-size:clamp(11px,1.15vw,14px);color:var(--ink);font-weight:600}
+.fld.empty b{color:var(--mute);font-weight:500}
+.sub{margin-top:2px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;font-size:clamp(11px,1.1vw,13px);text-align:center;padding:9px;transition:background .3s,color .3s}
+.s7.talk .sub{background:var(--sky);color:var(--navy)}
+.s7.talk .fld.empty{border-color:var(--sky-deep)}
+.s7 .tag{right:8%;bottom:9%}
+.s7.demo .tag,.s7.talk .tag{opacity:1;transform:none}
+@media(max-width:520px){.page{grid-template-columns:minmax(0,1fr)}.form .fld:nth-child(n+3){display:none}}
+
+/* 8 · Call */
+.s8{background:linear-gradient(160deg,#e9edf2,#d7dee6)}
+.s8 .card-f{left:5%;top:auto;bottom:10%;width:46%;transform:rotate(-8deg)}
+.phone{position:absolute;right:9%;top:7%;width:min(250px,44%);aspect-ratio:9/18.5;border-radius:34px;background:var(--navy);padding:10px;box-shadow:0 40px 80px -30px rgba(11,27,51,.7)}
+.ph{width:100%;height:100%;border-radius:26px;background:radial-gradient(120% 70% at 50% 0%,#1f3a5f,#0b1b33 70%);color:var(--white);display:flex;flex-direction:column;align-items:center;padding:18% 8% 12%;text-align:center}
+.ph .k{color:#9fb3cc}
+.ph .who{font-size:clamp(17px,2vw,24px);font-weight:600;letter-spacing:-.01em;margin-top:8px}
+.ph .co{font-size:12px;color:#b6c2d3;margin-top:2px}
+.ring{width:64px;height:64px;border-radius:50%;margin-top:14%;background:var(--sky);color:var(--navy);display:grid;place-items:center;font-weight:700;font-size:20px;box-shadow:0 0 0 0 rgba(110,214,255,.6);animation:ring 1.6s ease-out infinite}
+@keyframes ring{to{box-shadow:0 0 0 22px rgba(110,214,255,0)}}
+.btns{display:flex;gap:22%;margin-top:auto;justify-content:center;width:100%}
+.btns i{width:44px;height:44px;border-radius:50%;display:grid;place-items:center}
+.btns .no{background:#e0533d}.btns .yes{background:var(--green)}
+.btns svg{width:20px;height:20px}
+.ph .live{display:none;font-size:12px;color:var(--sky);margin-top:4px;font-variant-numeric:tabular-nums}
+.played .ring{animation:none}
+.played .ph .live{display:block}
+.played .ph .k{color:var(--sky)}
+.played .btns .yes{display:none}
+.played .btns{gap:0}
+.bubble{position:absolute;left:5%;top:9%;width:min(300px,48%);opacity:0;transform:translateY(8px);transition:opacity .4s ease .6s,transform .4s ease .6s}
+.played .bubble{opacity:1;transform:none}
+.bubble .v{font-size:clamp(14px,1.5vw,17px)}
+.s8 .wait{left:5%;top:9%;width:min(260px,46%);transition:opacity .3s}
+.played .wait{opacity:0}
+
+/* 9 · Loop */
+.s9{background:var(--navy)}
+.loop{position:absolute;left:50%;top:46%;width:min(58%,330px);aspect-ratio:1;transform:translate(-50%,-50%)}
+.loop svg.orbit{position:absolute;inset:0;width:100%;height:100%;animation:spin 18s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.loop .mid{position:absolute;inset:26%;border-radius:50%;display:grid;place-items:center;text-align:center;color:var(--white);font-weight:600;font-size:clamp(14px,1.6vw,18px);line-height:1.2;background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.1)}
+.loop .mid small{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--sky);margin-bottom:6px}
+.node{position:absolute;transform:translate(-50%,-50%);display:inline-flex;gap:8px;align-items:center;padding:9px 13px;border-radius:999px;background:rgba(255,255,255,.92);color:var(--navy);font-size:13px;font-weight:600;white-space:nowrap;box-shadow:0 10px 30px -12px rgba(0,0,0,.6);transition:opacity .5s,filter .5s}
+.node .ic{opacity:1;transform:none;width:20px;height:20px}
+.n1{left:50%;top:0}.n2{left:95%;top:72%}.n3{left:5%;top:72%}
+.toggle{position:absolute;left:50%;bottom:7%;transform:translateX(-50%);display:flex;align-items:center;gap:12px;padding:10px 16px 10px 10px;border-radius:999px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);color:var(--white);font-size:14px;font-weight:600;white-space:nowrap}
+.sw{width:44px;height:26px;border-radius:999px;background:rgba(255,255,255,.2);position:relative;transition:background .3s}
+.sw::after{content:"";position:absolute;left:3px;top:3px;width:20px;height:20px;border-radius:50%;background:var(--white);transition:transform .3s}
+.toggle .st{color:#9fb3cc}
+.toggle .st .b{display:none}
+.played .sw{background:var(--green)}
+.played .sw::after{transform:translateX(18px)}
+.played .toggle .st .a{display:none}.played .toggle .st .b{display:inline;color:var(--sky)}
+.played .node{opacity:.25;filter:grayscale(1)}
+.played .orbit{animation-play-state:paused;opacity:.3}
+.mid .b{display:none}
+.played .mid .a{display:none}.played .mid .b{display:block}
+
+/* 10 · Funnel */
+.s10{background:var(--white)}
+.fun{position:absolute;inset:6% 5% 5%;display:flex;flex-direction:column;gap:2.4%}
+.band{position:relative;flex:1;display:grid;place-items:center;text-align:center;color:var(--white);clip-path:polygon(0 0,100% 0,calc(100% - var(--c)) 100%,var(--c) 100%);padding:0 calc(var(--c) + 4%);opacity:0;transform:translateY(-8px)}
+.s10.on .band{animation:pop .5s ease both}
+.band .t{font-size:clamp(14px,1.7vw,20px);font-weight:600;letter-spacing:-.01em;line-height:1.15}
+.band .t em{font-style:italic;font-weight:700}
+.band .w{font-size:clamp(10px,1vw,12px);font-weight:600;letter-spacing:.12em;text-transform:uppercase;opacity:.75;margin-bottom:3px}
+.b1{background:var(--navy);--c:6%;margin:0 0%}
+.b2{background:var(--navy-2);--c:6%;margin:0 6%}
+.b3{background:var(--sky-deep);--c:6%;margin:0 12%;color:var(--navy)!important}
+.b4{background:var(--sky);--c:6%;margin:0 18%;color:var(--navy)!important}
+.b3 .w,.b4 .w{opacity:.7}
+.goal{align-self:center;display:inline-flex;gap:10px;align-items:center;padding:12px 20px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;font-size:clamp(13px,1.4vw,16px);opacity:0}
+.goal i{width:9px;height:9px;border-radius:50%;background:var(--green)}
+.s10.on .goal{animation:pop .5s ease 1s both}
+
+/* Rail */
+.rail{margin-top:clamp(28px,4vw,48px);border-top:1px solid var(--line);padding:18px 0 22px}
+.rail ol{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
+.rail button{width:100%;text-align:left;background:none;border:0;cursor:pointer;padding:10px 0 4px;min-height:44px;border-radius:6px}
+.rail .bar5{display:block;height:4px;border-radius:4px;background:var(--line);margin-bottom:12px;overflow:hidden}
+.rail .bar5 i{display:block;height:100%;width:0;background:var(--sky-deep);transition:width .5s ease}
+.rail .w{display:block;font-size:11px;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--mute)}
+.rail .t{display:block;font-size:14px;font-weight:600;color:var(--text-2);margin-top:3px}
+.rail li.done .bar5 i{width:100%;background:var(--navy)}
+.rail li.cur .bar5 i{width:100%}
+.rail li.cur .t,.rail li.done .t{color:var(--ink)}
+.rail li.cur .w{color:var(--sky-deep)}
+@media(max-width:640px){.rail .t{display:none}.rail .w{font-size:10px;letter-spacing:.06em}}
+
+.foot{background:var(--ink);color:#aab2bd;font-size:14px;padding:26px 0}
+.foot .container{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+.foot b{color:var(--white);font-weight:600}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}}
+</style>
+</head>
+<body>
+<header class="nav">
+  <div class="container">
+    <img src="img/logo-light.svg" alt="Carrier Companion">
+    <div class="meta"><span class="lbl">Funnel walkthrough</span><b id="count">1 / 10</b></div>
+  </div>
+</header>
+
+<main class="walk">
+  <div class="container">
+    <div class="grid">
+      <div class="copy" id="copy">
+        <article class="step on" data-i="0">
+          <span class="eyebrow">Meet Jason</span>
+          <h1>You're <em>Jason Bates.</em></h1>
+          <div class="lede"><p>Operations manager at Big Boy Trucking. You run the day from a system that mostly lives in your head.</p><p>You aren't shopping for software.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-go>Start Jason's day <span class="arrow">→</span></button></div>
+        </article>
+        <article class="step" data-i="1">
+          <span class="eyebrow">7:40 AM <span class="n">· Podcast</span></span>
+          <h1>The drive <em>in.</em></h1>
+          <div class="lede"><p>You're listening to a podcast on the way to work. Between segments, a thirty-second ad plays for something called Carrier Companion. A new TMS built for fleets.</p><p>You've never heard the name before.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play>Play the ad <span class="arrow">▶</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="2">
+          <span class="eyebrow">2:15 PM <span class="n">· Music</span></span>
+          <h1>Back at <em>your desk.</em></h1>
+          <div class="lede"><p>Music's on while you work through the afternoon. Another ad comes on. Same name as earlier.</p><p>This time you catch the web address.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play>Play the ad <span class="arrow">▶</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="3">
+          <span class="eyebrow">8:30 PM <span class="n">· TV</span></span>
+          <h1>On the <em>couch.</em></h1>
+          <div class="lede"><p>Work's done. At home, you put on a show. In the first break, a commercial: trucks, a map, one calm screen.</p><p>Carrier Companion again. Third time today.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play>Watch the commercial <span class="arrow">▶</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="4">
+          <span class="eyebrow">Two weeks</span>
+          <h1>The next <em>two weeks.</em></h1>
+          <div class="lede"><p>It keeps happening. On the drive in. During a playlist. Between episodes.</p><p>You haven't clicked anything, and nobody has asked you to. But you know the name now.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-go>Next <span class="arrow">→</span></button></div>
+        </article>
+        <article class="step" data-i="5">
+          <span class="eyebrow">Postcard</span>
+          <h1>A postcard in the <em>office mail.</em></h1>
+          <div class="lede"><p>It's in the stack with the invoices. Your name is on it. So is Big Boy Trucking's. So is a name you recognize by now.</p><p>On the back there's a QR code, and it's yours alone.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play>Scan the code <span class="arrow">→</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="6">
+          <span class="eyebrow">Landing page</span>
+          <h1>A page <em>built for you.</em></h1>
+          <div class="lede"><p>You scan the code. The page that opens already knows who you are: your name, your company, nothing to search for.</p><p>Watch the demo. Read more about Carrier Companion. Or fill out a short form to talk to the team.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play="demo">Watch the demo <span class="arrow">▶</span><span class="eq"><i></i><i></i><i></i></span></button><button class="btn btn-ghost" data-play="talk">Talk to the team <span class="arrow">→</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="7">
+          <span class="eyebrow">The call</span>
+          <h1>A few days later, <em>the phone rings.</em></h1>
+          <div class="lede"><p>You haven't booked anything yet. The postcard is still on your desk. It's Hamza, calling for Carrier Companion.</p><p>He isn't pitching. He has one question: when is a good time to talk with the team?</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play>Take the call <span class="arrow">→</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="8">
+          <span class="eyebrow">Until you book</span>
+          <h1>Not ready yet? <em>Nothing gets louder.</em></h1>
+          <div class="lede"><p>The ads keep showing up. On the drive in, in the afternoon, on the couch.</p><p>The day you, or anyone at Big Boy Trucking, books a meeting, they stop.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-play>See the whole funnel <span class="arrow">→</span><span class="eq"><i></i><i></i><i></i></span></button></div>
+        </article>
+        <article class="step" data-i="9">
+          <span class="eyebrow">The funnel</span>
+          <h1>That's <em>the funnel.</em></h1>
+          <div class="lede"><p>Audio and TV make the name familiar. The postcard makes it personal. The page makes it easy. Hamza helps make it happen.</p></div>
+          <div class="actions"><button class="btn btn-primary" data-go="0">Start over <span class="arrow">↺</span></button></div>
+        </article>
+        <button class="back" id="back" hidden>← Back</button>
+      </div>
+
+      <div class="stage" id="stage" aria-hidden="true">
+        <!-- 1 Jason -->
+        <div class="scene s1 on">
+          <img class="bg" src="img/truck-stop.jpg" alt="">
+          <div class="shade"></div>
+          <div class="glass id float"><div class="avatar">JB</div><div><div class="v">Jason Bates</div><div class="s">Operations manager · Big Boy Trucking</div></div></div>
+          <div class="glass head float d2"><div class="k">Today's system</div><div class="v">Mostly in his head</div><div class="s">Whiteboard, phone, memory</div></div>
+          <div class="glass shop float d3"><div class="k">Shopping for a TMS</div><div class="v">Not at all</div><div class="warn">Never heard of Carrier Companion</div></div>
+        </div>
+        <!-- 2 Podcast -->
+        <div class="scene s2">
+          <img class="bg" src="img/mirror.jpg" alt="">
+          <div class="shade"></div>
+          <div class="glass player float">
+            <div class="row"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0M12 17.5V21"/></svg></div>
+              <div class="swap"><div class="a"><div class="k">Podcast · Morning drive</div><div class="v">Between segments</div></div>
+              <div class="b"><div class="k"><span class="adlabel">Ad</span>0:30</div><div class="v">Carrier Companion</div><div class="s">A new TMS built for fleets.</div></div></div></div>
+            <div class="prog"><i></i></div><div class="times"><span>7:40 AM</span><span>On the way to work</span></div>
+          </div>
+          <span class="tag">First time hearing the name</span>
+        </div>
+        <!-- 3 Music -->
+        <div class="scene s3">
+          <img class="bg" src="img/desk-overhead.jpg" alt="">
+          <div class="shade"></div>
+          <div class="glass player float">
+            <div class="row"><div class="art"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></div>
+              <div class="swap"><div class="a"><div class="k">Music · Afternoon</div><div class="v">Work playlist</div></div>
+              <div class="b"><div class="k"><span class="adlabel">Ad</span>0:30</div><div class="v">Carrier Companion</div><div class="s">Same name as this morning.</div></div></div></div>
+            <div class="prog"><i></i></div>
+            <div class="tracks"><div class="ad"><span><span class="adlabel">Ad</span>Carrier Companion</span><span>0:30</span></div><div><span>Up next</span><span>3:41</span></div></div>
+            <div class="url">carrier<span>companion</span>.com</div>
+          </div>
+          <span class="tag">Second time today</span>
+        </div>
+        <!-- 4 TV -->
+        <div class="scene s4">
+          <div class="tv"><div class="screen">
+            <div class="show">Tonight's show</div>
+            <div class="ad"><img src="img/route-truck.jpg" alt=""><span class="brk">Commercial</span><div class="glass"><img src="img/logo-light.svg" alt="Carrier Companion"></div></div>
+          </div></div>
+          <span class="tag">Third time today</span>
+        </div>
+        <!-- 5 Two weeks -->
+        <div class="scene s5">
+          <div class="cal" id="cal"></div>
+          <div class="legend5">
+            <span class="chip"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/></svg></span>Podcast</span>
+            <span class="chip"><span class="ic m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>Music</span>
+            <span class="chip"><span class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span>TV</span>
+            <span class="chip dk"><i></i>Clicks: none · Knows the name: yes</span>
+          </div>
+        </div>
+        <!-- 6 Postcard -->
+        <div class="scene s6">
+          <div class="env e1">Invoice<div class="lines"><i style="width:70%"></i><i style="width:50%"></i></div></div>
+          <div class="env e2">Invoice<div class="lines"><i style="width:60%"></i><i style="width:40%"></i></div></div>
+          <div class="card-f"><img src="img/route-truck.jpg" alt=""><img class="logo" src="img/logo-light.svg" alt=""><div class="glass to"><div class="v">Jason Bates</div><div class="s">Big Boy Trucking</div></div></div>
+          <div class="card-b"><div class="k">For Jason Bates</div><div class="v">See the whole day from above.</div><div class="qr"><svg class="qrsvg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><span class="scan"></span></div><div class="only">Yours alone</div></div>
+        </div>
+        <!-- 7 Landing page -->
+        <div class="scene s7">
+          <div class="browser">
+            <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">carriercompanion.com · personal link for Jason Bates</span></div>
+            <div class="page">
+              <div class="top"><img src="img/logo-light.svg" alt=""><span class="k" style="margin:0">Big Boy Trucking</span></div>
+              <div class="hi">Hi Jason. A seat <em>above the noise</em> for Big Boy Trucking.</div>
+              <div><div class="vid"><img src="img/product-loads.jpg" alt=""><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><span class="vp"></span></div><div class="more">Read more about Carrier Companion →</div></div>
+              <div class="form">
+                <div class="fld"><span>Name</span><b>Jason Bates</b></div>
+                <div class="fld"><span>Company</span><b>Big Boy Trucking</b></div>
+                <div class="fld empty"><span>Best time to talk</span><b>Pick a time</b></div>
+                <div class="sub">Talk to the team</div>
+              </div>
+            </div>
+          </div>
+          <span class="tag">Nothing to search for</span>
+        </div>
+        <!-- 8 Call -->
+        <div class="scene s8">
+          <div class="card-f"><img src="img/route-truck.jpg" alt=""><img class="logo" src="img/logo-light.svg" alt=""><div class="glass to"><div class="v">Jason Bates</div><div class="s">Big Boy Trucking</div></div></div>
+          <div class="glass wait float"><div class="k">Meetings booked</div><div class="v">None yet</div><div class="s">The postcard is still on the desk.</div></div>
+          <div class="glass bubble"><div class="k">Hamza</div><div class="v">“When is a good time to talk with the team?”</div><div class="ok">Not a pitch. One question.</div></div>
+          <div class="phone"><div class="ph">
+            <div class="k">Incoming call</div>
+            <div class="who">Hamza</div><div class="co">Carrier Companion</div><div class="live" id="live">Connected 0:00</div>
+            <div class="ring">H</div>
+            <div class="btns"><i class="no"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round"><path d="M6 6l12 12M18 6L6 18"/></svg></i><i class="yes"><svg viewBox="0 0 24 24" fill="#fff"><path d="M6.6 10.8a15 15 0 0 0 6.6 6.6l2.2-2.2c.3-.3.7-.4 1-.2 1.1.4 2.3.6 3.6.6.6 0 1 .4 1 1V20c0 .6-.4 1-1 1A17 17 0 0 1 3 4c0-.6.4-1 1-1h3.5c.6 0 1 .4 1 1 0 1.3.2 2.5.6 3.6.1.3 0 .7-.2 1z"/></svg></i></div>
+          </div></div>
+        </div>
+        <!-- 9 Loop -->
+        <div class="scene s9">
+          <div class="loop">
+            <svg class="orbit" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="rgba(110,214,255,.45)" stroke-width=".6" stroke-dasharray="2 3"/><path d="M50 4a46 46 0 0 1 32 13" stroke="#6ed6ff" stroke-width="1.4" stroke-linecap="round"/><path d="M80 13l2.4 4.2-4.6.6" stroke="#6ed6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <div class="mid"><div class="a"><small>Not booked</small>Ads keep running</div><div class="b"><small>Meeting booked</small>Ads stop</div></div>
+            <span class="node n1"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/></svg></span>The drive in</span>
+            <span class="node n2"><span class="ic m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>The afternoon</span>
+            <span class="node n3"><span class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span>The couch</span>
+          </div>
+          <div class="toggle"><span class="sw"></span><span>Meeting booked <span class="st"><span class="a">· not yet</span><span class="b">· anyone at Big Boy Trucking</span></span></span></div>
+        </div>
+        <!-- 10 Funnel -->
+        <div class="scene s10">
+          <div class="fun">
+            <div class="band b1" style="animation-delay:.1s"><div><div class="w">Podcast · Music · TV</div><div class="t">Makes the name <em>familiar</em></div></div></div>
+            <div class="band b2" style="animation-delay:.3s"><div><div class="w">Postcard + QR code</div><div class="t">Makes it <em>personal</em></div></div></div>
+            <div class="band b3" style="animation-delay:.5s"><div><div class="w">Personal landing page</div><div class="t">Makes it <em>easy</em></div></div></div>
+            <div class="band b4" style="animation-delay:.7s"><div><div class="w">Hamza's call</div><div class="t">Helps make it <em>happen</em></div></div></div>
+            <div class="goal"><i></i>Meeting booked · ads stop</div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <nav class="rail" aria-label="Funnel stages">
+      <ol id="rail">
+        <li><button data-to="1"><span class="bar5"><i></i></span><span class="w">Familiar</span><span class="t">Podcast, music, TV</span></button></li>
+        <li><button data-to="5"><span class="bar5"><i></i></span><span class="w">Personal</span><span class="t">Postcard</span></button></li>
+        <li><button data-to="6"><span class="bar5"><i></i></span><span class="w">Easy</span><span class="t">Landing page</span></button></li>
+        <li><button data-to="7"><span class="bar5"><i></i></span><span class="w">Happen</span><span class="t">Hamza's call</span></button></li>
+        <li><button data-to="8"><span class="bar5"><i></i></span><span class="w">Booked</span><span class="t">Ads stop</span></button></li>
+      </ol>
+    </nav>
+  </div>
+</main>
+
+<footer class="foot"><div class="container"><span><b>Carrier Companion</b> · Funnel walkthrough</span><span>Jason Bates and Big Boy Trucking are an illustrative prospect.</span></div></footer>
+
+<script>
+{
+  const steps=[...document.querySelectorAll('.step')];
+  const scenes=[...document.querySelectorAll('.scene')];
+  const railItems=[...document.querySelectorAll('#rail li')];
+  const back=document.getElementById('back');
+  const count=document.getElementById('count');
+  const stageOf=[-1,0,0,0,0,1,2,3,4,5];
+  const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  let cur=0,busy=false,timer=null,live=null;
+
+  // QR pattern (decorative)
+  const qr=()=>{let s=7,r=()=>(s=(s*9301+49297)%233280)/233280,o='';
+    const finder=(x,y)=>`<rect x="${x}" y="${y}" width="7" height="7" fill="#0b1b33"/><rect x="${x+1}" y="${y+1}" width="5" height="5" fill="#fff"/><rect x="${x+2}" y="${y+2}" width="3" height="3" fill="#0b1b33"/>`;
+    const inF=(x,y)=>(x<8&&y<8)||(x>16&&y<8)||(x<8&&y>16);
+    for(let y=0;y<25;y++)for(let x=0;x<25;x++)if(!inF(x,y)&&r()>.52)o+=`<rect x="${x}" y="${y}" width="1" height="1" fill="#0b1b33"/>`;
+    return o+finder(0,0)+finder(18,0)+finder(0,18);};
+  const q=qr();document.querySelectorAll('.qrsvg').forEach(s=>s.innerHTML=q);
+
+  // Two-week calendar (illustrative pattern)
+  const icon={p:'<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/>',m:'<path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/>',t:'<rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/>'};
+  const plan=['pmt','mt','pm','pmt','m','t','','p','pmt','mt','pt','pm','t','m'];
+  const dows=['Mon','Tue','Wed','Thu','Fri','Sat','Sun'];
+  let k=0;
+  document.getElementById('cal').innerHTML=dows.map(d=>`<span class="dow">${d}</span>`).join('')+plan.map((p,i)=>`<div class="day"><b>${i+1}</b><span class="ics">${[...p].map(c=>`<span class="ic ${c}" style="animation-delay:${(k++)*.06+.2}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${icon[c]}</svg></span>`).join('')}</span></div>`).join('');
+
+  const clear=()=>{clearTimeout(timer);clearInterval(live);busy=false;
+    scenes.forEach(s=>s.classList.remove('played','demo','talk'));
+    document.querySelectorAll('.btn').forEach(b=>{b.classList.remove('busy');b.disabled=false});};
+
+  const grid=document.querySelector('.grid');
+  const inView=()=>{if(innerWidth>900)return;const r=grid.getBoundingClientRect();if(r.top<70||r.top>innerHeight*.35)grid.scrollIntoView({behavior:reduce?'auto':'smooth',block:'start'})};
+  const show=(i,user)=>{
+    clear();cur=Math.max(0,Math.min(steps.length-1,i));
+    steps.forEach((s,j)=>s.classList.toggle('on',j===cur));
+    scenes.forEach((s,j)=>{s.classList.remove('on');if(j===cur){void s.offsetWidth;s.classList.add('on')}});
+    back.hidden=cur===0;
+    count.textContent=`${cur+1} / ${steps.length}`;
+    const st=stageOf[cur];
+    railItems.forEach((li,j)=>{li.classList.toggle('done',st===5||j<st);li.classList.toggle('cur',j===st)});
+    if(user)inView();
+  };
+
+  const play=(btn,mode)=>{
+    if(busy)return;busy=true;
+    const sc=scenes[cur];
+    btn.classList.add('busy');steps[cur].querySelectorAll('.btn').forEach(b=>b.disabled=true);
+    sc.classList.add(mode||'played');inView();
+    if(cur===7){let t=0;const el=document.getElementById('live');el.textContent='Connected 0:00';live=setInterval(()=>{t++;el.textContent=`Connected 0:${String(t).padStart(2,'0')}`},1000)}
+    const hold={1:3000,2:3200,3:3000,5:2800,6:2800,7:3400,8:2200}[cur]||2600;
+    timer=setTimeout(()=>show(cur+1,1),reduce?900:hold);
+  };
+
+  document.getElementById('copy').addEventListener('click',e=>{
+    const b=e.target.closest('button');if(!b)return;
+    if(b===back){show(cur-1,1);return}
+    if(b.hasAttribute('data-play'))play(b,b.dataset.play);
+    else if(b.hasAttribute('data-go'))show(b.dataset.go?+b.dataset.go:cur+1,1);
+  });
+  document.getElementById('rail').addEventListener('click',e=>{const b=e.target.closest('button');if(b)show(+b.dataset.to,1)});
+  addEventListener('keydown',e=>{
+    if(e.target.closest?.('input,textarea,select'))return;
+    if(e.key==='ArrowRight')show(cur+1,1);
+    if(e.key==='ArrowLeft')show(cur-1,1);
+  });
+
+  const h=window.claude?.hot;
+  h?.snapshot?.(()=>({cur}));
+  const start=d=>show(d?.cur|0);
+  h?.ready?h.ready(start):start(h?.data??{});
+}
+</script>
+</body>
+</html>
