@@ -195,35 +195,34 @@ p{margin:0 0 1em}
 .mbar .flip:hover{background:var(--sky)}
 .played .mbar{opacity:.4;pointer-events:none}
 
-/* 7 · Landing page */
+/* 7 · Landing page: real screenshot; overlays sit on its film and button by percentage */
 .s7{background:linear-gradient(160deg,var(--ice),#c9e6f7)}
-.browser{position:absolute;left:5%;right:5%;top:5%;bottom:5%;border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 30px 60px -24px rgba(11,27,51,.45);display:flex;flex-direction:column}
-.bar{display:flex;align-items:center;gap:10px;padding:10px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
+.browser{position:absolute;left:4%;right:4%;top:50%;transform:translateY(-50%);border-radius:14px;overflow:hidden;background:var(--white);box-shadow:0 30px 60px -24px rgba(11,27,51,.45)}
+.bar{display:flex;align-items:center;gap:10px;padding:8px 12px;background:var(--paper);border-bottom:1px solid var(--line)}
 .dots{display:flex;gap:5px}.dots i{width:9px;height:9px;border-radius:50%;background:#d4d8de}
-.addr{flex:1;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.page{flex:1;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:4%;padding:4% 5%;align-content:start}
-.page .top{grid-column:1/-1;display:flex;justify-content:space-between;align-items:center;margin-bottom:2%}
-.page .top img{height:clamp(14px,1.7vw,20px);width:auto}
-.page .hi{grid-column:1/-1;font-size:clamp(16px,1.9vw,26px);line-height:1.05;letter-spacing:-.02em;color:var(--ink);margin-bottom:4%}
-.page .hi em{font-style:italic;font-weight:700}
-.vid{position:relative;border-radius:10px;overflow:hidden;aspect-ratio:16/10;background:var(--navy)}
-.vid img{width:100%;height:100%;object-fit:cover;opacity:.85}
-.vid .pl{position:absolute;left:50%;top:50%;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;background:var(--white);display:grid;place-items:center;color:var(--navy);box-shadow:0 8px 20px -6px rgba(0,0,0,.4);transition:transform .3s}
-.vid .vp{position:absolute;left:0;bottom:0;height:3px;width:0;background:var(--sky)}
-.s7.demo .vid .pl{transform:scale(0)}
-.s7.demo .vid .vp{width:100%;transition:width 2.4s linear}
-.more{font-size:clamp(11px,1.1vw,13px);font-weight:600;color:var(--navy);margin-top:8px}
-.form{display:grid;gap:5px;align-content:start}
+.addr{flex:1;background:var(--white);border:1px solid var(--line);border-radius:999px;padding:4px 12px;font-size:12px;color:var(--text-2);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.view{position:relative;overflow:hidden;aspect-ratio:1190/664}
+.shot{position:absolute;inset:0;transition:transform .9s cubic-bezier(.6,0,.2,1)}
+.shot img{display:block;width:100%;height:100%}
+.hot{position:absolute;border-radius:999px;opacity:0}
+.hot.film{left:44.1%;top:71.8%;width:4.6%;aspect-ratio:1}
+.hot.ask{left:79.6%;top:3.6%;width:16.2%;height:7.3%}
+.s7.demo .shot{transform:scale(1.83) translate(-18.6%,-7.5%)}
+.s7.demo .film,.s7.talk .ask{opacity:1;animation:hot 1.1s ease-out 2}
+@keyframes hot{0%{box-shadow:0 0 0 0 rgba(56,189,248,.85)}100%{box-shadow:0 0 0 16px rgba(56,189,248,0)}}
+.vp{position:absolute;left:0;bottom:0;height:4px;width:0;background:var(--sky)}
+.s7.demo .vp{width:100%;transition:width 2.6s linear .9s}
+.form{position:absolute;right:7%;bottom:7%;width:min(240px,56%);display:grid;gap:6px;padding:12px;border-radius:14px;background:var(--white);box-shadow:0 24px 50px -16px rgba(11,27,51,.55);opacity:0;transform:translateY(24px);transition:opacity .45s ease .5s,transform .45s ease .5s}
+.s7.talk .form{opacity:1;transform:none}
 .fld{border:1px solid var(--line);border-radius:8px;padding:4px 9px;background:var(--paper)}
 .fld span{display:block;font-size:9px;letter-spacing:.1em;text-transform:uppercase;color:var(--mute);font-weight:600}
 .fld b{font-size:clamp(11px,1.15vw,14px);color:var(--ink);font-weight:600}
+.fld.empty{border-color:var(--sky-deep)}
 .fld.empty b{color:var(--mute);font-weight:500}
-.sub{margin-top:2px;border-radius:999px;background:var(--ink);color:var(--white);font-weight:600;font-size:clamp(11px,1.1vw,13px);text-align:center;padding:9px;transition:background .3s,color .3s}
-.s7.talk .sub{background:var(--sky);color:var(--navy)}
-.s7.talk .fld.empty{border-color:var(--sky-deep)}
-.s7 .tag{right:8%;bottom:9%}
+.sub{margin-top:2px;border-radius:999px;background:var(--sky);color:var(--navy);font-weight:600;font-size:clamp(11px,1.1vw,13px);text-align:center;padding:9px}
+.s7 .tag{left:7%;bottom:5%}
 .s7.demo .tag,.s7.talk .tag{opacity:1;transform:none}
-@media(max-width:520px){.page{grid-template-columns:minmax(0,1fr)}.form .fld:nth-child(n+3){display:none}}
+@media(max-width:520px){.s7 .tag,.form .fld:nth-child(2){display:none}}
 
 /* 8 · Call */
 .s8{background:linear-gradient(160deg,#e9edf2,#d7dee6)}
@@ -460,17 +459,16 @@ p{margin:0 0 1em}
         <div class="scene s7" aria-hidden="true">
           <div class="browser">
             <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">carriercompanion.com · personal link for Jason Bates</span></div>
-            <div class="page">
-              <div class="top"><img src="img/logo-light.svg" alt=""><span class="k" style="margin:0">Big Boy Trucking</span></div>
-              <div class="hi">Hi Jason. A seat <em>above the noise</em> for Big Boy Trucking.</div>
-              <div><div class="vid"><img src="img/product-loads.jpg" alt=""><span class="pl"><svg width="16" height="16" viewBox="0 0 24 24" fill="currentColor"><path d="M7 4l13 8-13 8z"/></svg></span><span class="vp"></span></div><div class="more">Read more about Carrier Companion →</div></div>
-              <div class="form">
-                <div class="fld"><span>Name</span><b>Jason Bates</b></div>
-                <div class="fld"><span>Company</span><b>Big Boy Trucking</b></div>
-                <div class="fld empty"><span>Best time to talk</span><b>Pick a time</b></div>
-                <div class="sub">Talk to the team</div>
-              </div>
+            <div class="view">
+              <div class="shot"><img src="img/landing-page.jpg" width="1190" height="664" alt=""><i class="hot film"></i><i class="hot ask"></i></div>
+              <span class="vp"></span>
             </div>
+          </div>
+          <div class="form">
+            <div class="fld"><span>Name</span><b>Jason Bates</b></div>
+            <div class="fld"><span>Company</span><b>Big Boy Trucking</b></div>
+            <div class="fld empty"><span>Best time to talk</span><b>Pick a time</b></div>
+            <div class="sub">Talk to the team</div>
           </div>
           <span class="tag">Nothing to search for</span>
         </div>
@@ -658,7 +656,7 @@ p{margin:0 0 1em}
     sc.classList.add(mode||'played');inView();
     if(cur===5)post.back();
     if(cur===7){let t=0;const el=document.getElementById('live');el.textContent='Connected 0:00';live=setInterval(()=>{t++;el.textContent=`Connected 0:${String(t).padStart(2,'0')}`},1000)}
-    const hold={5:3700,6:2800,7:3400,8:2200}[cur]||2600;
+    const hold={5:3700,6:4000,7:3400,8:2200}[cur]||2600;
     timer=setTimeout(()=>show(cur+1,1),reduce?900:hold);
   };
 
