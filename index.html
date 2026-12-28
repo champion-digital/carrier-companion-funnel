@@ -139,12 +139,11 @@ p{margin:0 0 1em}
 .tv{position:absolute;left:50%;top:44%;transform:translate(-50%,-50%);width:78%;width:min(78cqw,118cqh);transition:width .6s ease;aspect-ratio:16/9;border-radius:12px;background:#05090f;padding:1.6%;box-shadow:0 40px 80px -30px rgba(0,0,0,.8),0 0 0 1px rgba(255,255,255,.06)}
 .tv::after{content:"";position:absolute;left:38%;right:38%;bottom:-7%;height:4%;border-radius:0 0 8px 8px;background:#05090f}
 .screen{position:relative;width:100%;height:100%;border-radius:6px;overflow:hidden;background:linear-gradient(135deg,#2a3f5c,#141e2e)}
-.screen .show{position:absolute;inset:0;display:grid;place-items:center;color:rgba(255,255,255,.55);font-size:13px;letter-spacing:.14em;text-transform:uppercase;font-weight:600;transition:opacity .5s}
-.screen .ad{position:absolute;inset:0;opacity:0;transition:opacity .6s ease}
+.screen .show{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.screen .ad{position:absolute;inset:0;opacity:0;transition:opacity .15s linear}
 .s4.played .tv{width:94%;width:min(94cqw,130cqh)}
 .screen .ad video{display:block;width:100%;height:100%;object-fit:contain;background:#000}
 .played .screen .ad{opacity:1}
-.played .screen .show{opacity:0}
 .s4 .tag{left:50%;bottom:7%;transform:translate(-50%,8px);background:var(--sky);color:var(--navy)}
 .s4 .tag::before{background:var(--navy)}
 .s4.played .tag{transform:translate(-50%,0)}
@@ -170,27 +169,31 @@ p{margin:0 0 1em}
 .chip.dk i{width:8px;height:8px;border-radius:50%;background:var(--sky)}
 
 /* 6 · Postcard */
-.s6{background:linear-gradient(160deg,#e9edf2,#d7dee6)}
-.env{position:absolute;border-radius:6px;background:#fbfbfa;box-shadow:0 10px 30px -14px rgba(11,27,51,.35);padding:12px 14px;font-size:10px;color:var(--mute);letter-spacing:.06em;text-transform:uppercase;font-weight:600}
-.env.e1{left:4%;top:7%;width:46%;height:30%;transform:rotate(-6deg)}
-.env.e2{left:9%;top:12%;width:46%;height:30%;transform:rotate(3deg)}
-.env .lines{margin-top:12px;display:grid;gap:6px}
-.env .lines i{display:block;height:5px;border-radius:3px;background:#e6e9ee}
-.card-f,.card-b{position:absolute;border-radius:10px;overflow:hidden;box-shadow:0 30px 60px -24px rgba(11,27,51,.5);background:var(--white)}
-.card-f{left:6%;top:34%;width:54%;aspect-ratio:3/2;transform:rotate(-3deg)}
-.card-f img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.card-f .to{position:absolute;left:6%;bottom:8%;padding:10px 12px}
-.card-f .to .v{font-size:clamp(12px,1.3vw,15px)}
-.card-f .to .s{font-size:clamp(10px,1vw,12px);margin:0}
-.card-f .logo{position:absolute;left:6%;top:9%;height:clamp(14px,1.8vw,20px);width:auto}
-.card-b{right:6%;top:12%;width:42%;aspect-ratio:2/3;transform:rotate(4deg);padding:8% 8% 6%;display:flex;flex-direction:column;gap:10px}
-.card-b .v{font-size:clamp(13px,1.4vw,17px)}
-.qr{position:relative;width:78%;aspect-ratio:1;margin:auto auto 0;padding:6%;background:var(--white);border:1px solid var(--line);border-radius:10px}
+.s6{background:radial-gradient(90% 80% at 30% 15%,#fbfcfd 0%,#e6ebf0 55%,#cdd6df 100%)}
+.desk{position:absolute;left:50%;top:42.5%;width:min(82cqw,96cqh);aspect-ratio:3/2;transform:translate(-50%,-50%);perspective:1300px;cursor:pointer;touch-action:manipulation}
+.sh{position:absolute;inset:0;border-radius:6px;pointer-events:none;will-change:transform}
+.sh.far{background:rgba(11,27,51,.42);filter:blur(30px)}
+.sh.near{background:rgba(11,27,51,.38);filter:blur(9px)}
+.mailer{position:absolute;inset:0;transform-style:preserve-3d;will-change:transform}
+.face{position:absolute;inset:0;border-radius:4px;overflow:hidden;background:#fff;-webkit-backface-visibility:hidden;backface-visibility:hidden}
+.face.bk{transform:rotateY(180deg)}
+.face>img{width:100%;height:100%;object-fit:cover;user-select:none;-webkit-user-drag:none}
+.face::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;box-shadow:inset 0 0 0 1px rgba(255,255,255,.35),inset 0 -1px 0 rgba(11,27,51,.2);background:radial-gradient(60% 75% at var(--gx,30%) var(--gy,10%),rgba(255,255,255,.42),rgba(255,255,255,0) 70%);opacity:var(--g,.35)}
+.qr{position:absolute;left:77.6%;top:66.4%;width:19.1%;height:28.7%;padding:1.7%;overflow:hidden;border-radius:7%}
+.o1 .qr{left:3.3%}
 .qr svg{width:100%;height:100%;display:block}
 .qr .scan{position:absolute;left:0;right:0;top:0;height:3px;background:var(--sky-deep);box-shadow:0 0 18px 4px rgba(56,189,248,.6);opacity:0}
-.played .qr .scan{animation:scan 1.3s ease-in-out 2 both}
+.played .qr .scan{animation:scan 1.2s ease-in-out .9s 2 both}
 @keyframes scan{0%{top:4%;opacity:1}50%{top:94%;opacity:1}100%{top:4%;opacity:1}}
-.card-b .only{font-size:11px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--sky-deep);text-align:center}
+.mbar{position:absolute;left:0;right:0;bottom:4.5%;display:flex;justify-content:center;align-items:center;gap:10px}
+.mbar button{border:0;background:none;padding:0;cursor:pointer;min-height:44px;display:grid;place-items:center}
+.mbar img{width:clamp(54px,17cqh,78px);aspect-ratio:3/2;object-fit:cover;border-radius:3px;opacity:.65;box-shadow:0 6px 14px -6px rgba(11,27,51,.5);transition:transform .25s ease,opacity .25s ease,box-shadow .25s ease}
+.mbar button:hover img{opacity:1;transform:translateY(-3px)}
+.mbar [aria-pressed=true] img{opacity:1;box-shadow:0 0 0 2px var(--white),0 0 0 4px var(--sky-deep)}
+.mbar button:focus-visible{outline:3px solid var(--sky-deep);outline-offset:4px;border-radius:6px}
+.mbar .flip{grid-auto-flow:column;gap:7px;padding:0 16px;margin-left:6px;border-radius:999px;background:var(--white);color:var(--navy);font-size:13px;font-weight:600;box-shadow:0 6px 16px -8px rgba(11,27,51,.5)}
+.mbar .flip:hover{background:var(--sky)}
+.played .mbar{opacity:.4;pointer-events:none}
 
 /* 7 · Landing page */
 .s7{background:linear-gradient(160deg,var(--ice),#c9e6f7)}
@@ -224,7 +227,7 @@ p{margin:0 0 1em}
 
 /* 8 · Call */
 .s8{background:linear-gradient(160deg,#e9edf2,#d7dee6)}
-.s8 .card-f{left:5%;top:auto;bottom:10%;width:46%;transform:rotate(-8deg)}
+.s8 .onDesk{position:absolute;left:5%;bottom:10%;width:46%;border-radius:4px;transform:rotate(-8deg);box-shadow:0 2px 6px rgba(11,27,51,.3),0 24px 40px -16px rgba(11,27,51,.5)}
 .phone{position:absolute;right:9%;top:7%;width:min(250px,44%);aspect-ratio:9/18.5;border-radius:34px;background:var(--navy);padding:10px;box-shadow:0 40px 80px -30px rgba(11,27,51,.7)}
 .ph{width:100%;height:100%;border-radius:26px;background:radial-gradient(120% 70% at 50% 0%,#1f3a5f,#0b1b33 70%);color:var(--white);display:flex;flex-direction:column;align-items:center;padding:18% 8% 12%;text-align:center}
 .ph .k{color:#9fb3cc}
@@ -384,9 +387,9 @@ p{margin:0 0 1em}
         <button class="back" id="back" hidden>← Back</button>
       </div>
 
-      <div class="stage" id="stage" aria-hidden="true">
+      <div class="stage" id="stage">
         <!-- 1 Jason -->
-        <div class="scene s1 on">
+        <div class="scene s1 on" aria-hidden="true">
           <img class="bg" src="img/truck-stop.jpg" alt="">
           <div class="shade"></div>
           <div class="glass id float"><div class="avatar">JB</div><div><div class="v">Jason Bates</div><div class="s">Operations manager · Big Boy Trucking</div></div></div>
@@ -394,7 +397,7 @@ p{margin:0 0 1em}
           <div class="glass shop float d3"><div class="k">Shopping for a TMS</div><div class="v">Not at all</div><div class="warn">Never heard of Carrier Companion</div></div>
         </div>
         <!-- 2 Podcast -->
-        <div class="scene s2">
+        <div class="scene s2" aria-hidden="true">
           <img class="bg" src="img/mirror.jpg" alt="">
           <div class="shade"></div>
           <div class="glass player float">
@@ -406,7 +409,7 @@ p{margin:0 0 1em}
           <span class="tag">First time hearing the name</span>
         </div>
         <!-- 3 Music -->
-        <div class="scene s3">
+        <div class="scene s3" aria-hidden="true">
           <img class="bg" src="img/desk-overhead.jpg" alt="">
           <div class="shade"></div>
           <div class="glass player float">
@@ -420,15 +423,15 @@ p{margin:0 0 1em}
           <span class="tag">Second time today</span>
         </div>
         <!-- 4 TV -->
-        <div class="scene s4">
+        <div class="scene s4" aria-hidden="true">
           <div class="tv"><div class="screen">
-            <div class="show">Tonight's show</div>
+            <video class="show" id="game" src="media/tv-show-loop.mp4" poster="img/tv-show-poster.jpg" preload="none" muted loop playsinline></video>
             <div class="ad"><video id="m3" src="media/tv-ad.mp4" preload="metadata" playsinline></video></div>
           </div></div>
           <span class="tag">Third time today</span>
         </div>
         <!-- 5 Two weeks -->
-        <div class="scene s5">
+        <div class="scene s5" aria-hidden="true">
           <div class="cal" id="cal"></div>
           <div class="legend5">
             <span class="chip"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/></svg></span>Podcast</span>
@@ -439,13 +442,22 @@ p{margin:0 0 1em}
         </div>
         <!-- 6 Postcard -->
         <div class="scene s6">
-          <div class="env e1">Invoice<div class="lines"><i style="width:70%"></i><i style="width:50%"></i></div></div>
-          <div class="env e2">Invoice<div class="lines"><i style="width:60%"></i><i style="width:40%"></i></div></div>
-          <div class="card-f"><img src="img/route-truck.jpg" alt=""><img class="logo" src="img/logo-light.svg" alt=""><div class="glass to"><div class="v">Jason Bates</div><div class="s">Big Boy Trucking</div></div></div>
-          <div class="card-b"><div class="k">For Jason Bates</div><div class="v">See the whole day from above.</div><div class="qr"><svg class="qrsvg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><span class="scan"></span></div><div class="only">Yours alone</div></div>
+          <div class="desk o1" id="desk">
+            <span class="sh far"></span><span class="sh near"></span>
+            <div class="mailer" id="mailer">
+              <div class="face ft"><img src="img/mailer/option-1-front.jpg" alt="Carrier Companion postcard, front"></div>
+              <div class="face bk"><img src="img/mailer/option-1-back.jpg" alt="Carrier Companion postcard, back"><div class="qr" aria-hidden="true"><svg class="qrsvg" viewBox="0 0 25 25" shape-rendering="crispEdges"></svg><span class="scan"></span></div></div>
+            </div>
+          </div>
+          <div class="mbar" id="mbar">
+            <button data-o="1" aria-pressed="true" aria-label="Design 1: The Seat"><img src="img/mailer/option-1-front.jpg" alt=""></button>
+            <button data-o="2" aria-pressed="false" aria-label="Design 2: The Canyon"><img src="img/mailer/option-2-front.jpg" alt=""></button>
+            <button data-o="3" aria-pressed="false" aria-label="Design 3: The Switchback"><img src="img/mailer/option-3-front.jpg" alt=""></button>
+            <button class="flip" data-flip>Flip <span aria-hidden="true">↻</span></button>
+          </div>
         </div>
         <!-- 7 Landing page -->
-        <div class="scene s7">
+        <div class="scene s7" aria-hidden="true">
           <div class="browser">
             <div class="bar"><span class="dots"><i></i><i></i><i></i></span><span class="addr">carriercompanion.com · personal link for Jason Bates</span></div>
             <div class="page">
@@ -463,8 +475,8 @@ p{margin:0 0 1em}
           <span class="tag">Nothing to search for</span>
         </div>
         <!-- 8 Call -->
-        <div class="scene s8">
-          <div class="card-f"><img src="img/route-truck.jpg" alt=""><img class="logo" src="img/logo-light.svg" alt=""><div class="glass to"><div class="v">Jason Bates</div><div class="s">Big Boy Trucking</div></div></div>
+        <div class="scene s8" aria-hidden="true">
+          <img class="onDesk" id="onDesk" src="img/mailer/option-1-front.jpg" alt="">
           <div class="glass wait float"><div class="k">Meetings booked</div><div class="v">None yet</div><div class="s">The postcard is still on the desk.</div></div>
           <div class="glass bubble"><div class="k">Hamza</div><div class="v">“When is a good time to talk with the team?”</div><div class="ok">Not a pitch. One question.</div></div>
           <div class="phone"><div class="ph">
@@ -475,7 +487,7 @@ p{margin:0 0 1em}
           </div></div>
         </div>
         <!-- 9 Loop -->
-        <div class="scene s9">
+        <div class="scene s9" aria-hidden="true">
           <div class="loop">
             <svg class="orbit" viewBox="0 0 100 100" fill="none"><circle cx="50" cy="50" r="46" stroke="rgba(110,214,255,.45)" stroke-width=".6" stroke-dasharray="2 3"/><path d="M50 4a46 46 0 0 1 32 13" stroke="#6ed6ff" stroke-width="1.4" stroke-linecap="round"/><path d="M80 13l2.4 4.2-4.6.6" stroke="#6ed6ff" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
             <div class="mid"><div class="a"><small>Not booked</small>Ads keep running</div><div class="b"><small>Meeting booked</small>Ads stop</div></div>
@@ -486,7 +498,7 @@ p{margin:0 0 1em}
           <div class="toggle"><span class="sw"></span><span>Meeting booked <span class="st"><span class="a">· not yet</span><span class="b">· anyone at Big Boy Trucking</span></span></span></div>
         </div>
         <!-- 10 Funnel -->
-        <div class="scene s10">
+        <div class="scene s10" aria-hidden="true">
           <div class="fun">
             <div class="band b1" style="animation-delay:.1s"><div><div class="w">Podcast · Music · TV</div><div class="t">Makes the name <em>familiar</em></div></div></div>
             <div class="band b2" style="animation-delay:.3s"><div><div class="w">Postcard + QR code</div><div class="t">Makes it <em>personal</em></div></div></div>
@@ -527,6 +539,8 @@ p{margin:0 0 1em}
   let cur=0,busy=false,timer=null,live=null;
   // Real ads, keyed by step index
   const media={1:document.getElementById('m1'),2:document.getElementById('m2'),3:document.getElementById('m3')};
+  // The football game loops silently on the TV until the commercial cuts in
+  const game=document.getElementById('game');
   const mainBtn=i=>steps[i].querySelector('[data-play]');
   for(const [i,m] of Object.entries(media)){
     const lbl=mainBtn(i).querySelector('.lbl');lbl.dataset.t=lbl.textContent;
@@ -556,6 +570,50 @@ p{margin:0 0 1em}
   let k=0;
   document.getElementById('cal').innerHTML=dows.map(d=>`<span class="dow">${d}</span>`).join('')+plan.map((p,i)=>`<div class="day"><b>${i+1}</b><span class="ics">${[...p].map(c=>`<span class="ic ${c}" style="animation-delay:${(k++)*.06+.2}s"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round">${icon[c]}</svg></span>`).join('')}</span></div>`).join('');
 
+  // Postcard: tilt, flip and shadow all come from one set of eased values
+  const desk=document.getElementById('desk'),mailer=document.getElementById('mailer'),mbar=document.getElementById('mbar');
+  const [far,near]=desk.querySelectorAll('.sh');
+  const post=(()=>{
+    const now={x:0,y:0,lift:0,flip:0},to={x:0,y:0,lift:0,flip:0};
+    let raf=0,last=0,hover=false;
+    const draw=t=>{
+      const dt=Math.min(50,t-last||16);last=t;
+      if(!hover){to.x=reduce?0:Math.sin(t/1700)*.16;to.y=reduce?0:Math.cos(t/2100)*.14}
+      const e=reduce?1:1-Math.exp(-dt/110),f=reduce?1:1-Math.exp(-dt/170);
+      for(const k of ['x','y','lift'])now[k]+=(to[k]-now[k])*e;
+      now.flip+=(to.flip-now.flip)*f;
+      const c=Math.abs(Math.cos(now.flip*Math.PI/180)),up=now.lift+(1-c)*.8;
+      mailer.style.transform=`translateY(${-up*10}px) rotateX(${-now.y*11}deg) rotateY(${now.x*13+now.flip}deg) scale(${1+up*.035})`;
+      const w=.12+c*.88;
+      far.style.transform=`translate(${-now.x*20}px,${26+up*22-now.y*12}px) scale(${w*(.93+up*.03)},.93)`;far.style.opacity=.85-up*.2;
+      near.style.transform=`translate(${-now.x*7}px,${7+up*9-now.y*4}px) scale(${w*.985},.985)`;near.style.opacity=.9-up*.5;
+      const back=Math.cos(now.flip*Math.PI/180)<0;
+      mailer.style.setProperty('--gx',50+(back?-1:1)*now.x*55+'%');mailer.style.setProperty('--gy',50+now.y*55+'%');mailer.style.setProperty('--g',.3+now.lift*.6);
+      raf=requestAnimationFrame(draw);
+    };
+    desk.addEventListener('pointermove',e=>{
+      if(e.pointerType==='touch'||reduce)return;
+      const r=desk.getBoundingClientRect();hover=true;to.lift=1;
+      to.x=Math.max(-1,Math.min(1,(e.clientX-r.left)/r.width*2-1));to.y=Math.max(-1,Math.min(1,(e.clientY-r.top)/r.height*2-1));
+    });
+    desk.addEventListener('pointerleave',()=>{hover=false;to.lift=0});
+    const turn=()=>{to.flip+=180};
+    const pick=o=>{
+      desk.className='desk o'+o;
+      mailer.querySelector('.ft img').src=`img/mailer/option-${o}-front.jpg`;mailer.querySelector('.bk img').src=`img/mailer/option-${o}-back.jpg`;
+      document.getElementById('onDesk').src=`img/mailer/option-${o}-front.jpg`;
+      mbar.querySelectorAll('[data-o]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.o==o));
+      now.flip=to.flip=0;if(!reduce){now.flip=-50;now.lift=1.6}
+    };
+    desk.addEventListener('click',()=>{if(!busy)turn()});
+    mbar.addEventListener('click',e=>{const b=e.target.closest('button');if(!b||busy)return;b.dataset.o?pick(b.dataset.o):turn()});
+    return{
+      start(){cancelAnimationFrame(raf);hover=false;now.flip=to.flip=0;to.lift=0;last=0;raf=requestAnimationFrame(draw)},
+      stop(){cancelAnimationFrame(raf)},
+      back(){if((to.flip/180)%2===0)turn()}
+    };
+  })();
+
   const clear=()=>{clearTimeout(timer);clearInterval(live);busy=false;
     scenes.forEach(s=>s.classList.remove('played','demo','talk','sim'));
     for(const [i,m] of Object.entries(media)){
@@ -577,6 +635,10 @@ p{margin:0 0 1em}
     count.textContent=`${cur+1} / ${steps.length}`;
     const st=stageOf[cur];
     railItems.forEach((li,j)=>{li.classList.toggle('done',st===5||j<st);li.classList.toggle('cur',j===st)});
+    if(cur===5)post.start();else post.stop();
+    if(cur===4)[1,2,3].forEach(o=>new Image().src=`img/mailer/option-${o}-back.jpg`);
+    if(cur>0)game.preload='auto';
+    if(cur===3){game.currentTime=.6; /* skip the opening wipe; later loops use it */ if(!reduce)game.play().catch(()=>{})}else game.pause();
     if(user)inView();
   };
 
@@ -586,6 +648,7 @@ p{margin:0 0 1em}
     if(busy)return;busy=true;
     if(m){
       const at=cur;
+      if(cur===3)game.pause();
       sc.classList.add('played');steps[cur].querySelector('.skip').hidden=false;inView();
       // If the ad can't play, fall back to the short simulated moment
       m.play().catch(e=>{if(e.name==='AbortError'||cur!==at||!busy)return;sc.classList.add('sim');timer=setTimeout(()=>show(cur+1,1),3000)});
@@ -593,8 +656,9 @@ p{margin:0 0 1em}
     }
     btn.classList.add('busy');steps[cur].querySelectorAll('.btn').forEach(b=>b.disabled=true);
     sc.classList.add(mode||'played');inView();
+    if(cur===5)post.back();
     if(cur===7){let t=0;const el=document.getElementById('live');el.textContent='Connected 0:00';live=setInterval(()=>{t++;el.textContent=`Connected 0:${String(t).padStart(2,'0')}`},1000)}
-    const hold={5:2800,6:2800,7:3400,8:2200}[cur]||2600;
+    const hold={5:3700,6:2800,7:3400,8:2200}[cur]||2600;
     timer=setTimeout(()=>show(cur+1,1),reduce?900:hold);
   };
 
