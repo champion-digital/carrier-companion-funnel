@@ -103,6 +103,16 @@ p{margin:0 0 1em}
 .avatar{flex:none;width:48px;height:48px;border-radius:50%;background:var(--navy);color:var(--sky);display:grid;place-items:center;font-weight:700;letter-spacing:.02em}
 .s1 .head{right:6%;top:40%;width:min(250px,52%)}
 .s1 .shop{left:10%;bottom:8%;width:min(240px,52%)}
+@media(max-width:640px){
+  .s1{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-content:center;gap:8px;padding:12px}
+  .s1 .glass{position:relative;left:auto;right:auto;top:auto;bottom:auto;width:auto;padding:10px 12px;animation:none}
+  .s1 .id{grid-column:1/-1;gap:10px}
+  .s1 .avatar{width:36px;height:36px;font-size:13px}
+  .s1 .k{font-size:10px;margin-bottom:3px}
+  .s1 .v{font-size:14px}
+  .s1 .s{font-size:11.5px;margin-top:3px;line-height:1.3}
+  .s1 .warn{font-size:10px;margin-top:5px;line-height:1.25}
+}
 
 /* players */
 .player{width:min(340px,80%)}
@@ -326,7 +336,7 @@ p{margin:0 0 1em}
         <article class="step on" data-i="0">
           <span class="eyebrow">Meet Jason</span>
           <h1>You're <em>Jason Bates.</em></h1>
-          <div class="lede"><p>Operations manager at Big Boy Trucking. You run the day from a system that mostly lives in your head.</p><p>You aren't shopping for software.</p></div>
+          <div class="lede"><p>Operations manager at Big Boy Trucking. You run the day from a system that mostly lives in your head.</p><p>You aren't actively shopping for software.</p></div>
           <div class="actions"><button class="btn btn-primary" data-go>Start Jason's day <span class="arrow">→</span></button></div>
         </article>
         <article class="step" data-i="1">
@@ -344,13 +354,13 @@ p{margin:0 0 1em}
         <article class="step" data-i="3">
           <span class="eyebrow">8:30 PM <span class="n">· TV</span></span>
           <h1>On the <em>couch.</em></h1>
-          <div class="lede"><p>Work's done. At home, you put on a show. In the first break, a commercial: trucks, a map, one calm screen.</p><p>Carrier Companion again. Third time today.</p></div>
+          <div class="lede"><p>Work's done. At home, you put on the game. In the first break, a commercial: trucks, a map, one calm screen.</p><p>Carrier Companion again. Third time today.</p></div>
           <div class="actions"><button class="btn btn-primary" data-play><span class="lbl">Watch the commercial</span> <span class="arrow">▶</span><span class="eq"><i></i><i></i><i></i></span></button><button class="btn btn-ghost skip" data-skip hidden>Skip ahead <span class="arrow">→</span></button></div>
         </article>
         <article class="step" data-i="4">
           <span class="eyebrow">Two weeks</span>
           <h1>The next <em>two weeks.</em></h1>
-          <div class="lede"><p>It keeps happening. On the drive in. During a playlist. Between episodes.</p><p>You haven't clicked anything, and nobody has asked you to. But you know the name now.</p></div>
+          <div class="lede"><p>It keeps happening. On the drive in. During a playlist. Between episodes.</p><p>You're becoming more and more familiar with the name and product.</p></div>
           <div class="actions"><button class="btn btn-primary" data-go>Next <span class="arrow">→</span></button></div>
         </article>
         <article class="step" data-i="5">
@@ -436,7 +446,7 @@ p{margin:0 0 1em}
             <span class="chip"><span class="ic p"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5.5 11a6.5 6.5 0 0 0 13 0"/></svg></span>Podcast</span>
             <span class="chip"><span class="ic m"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><path d="M9 18V5l11-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="17" cy="16" r="3"/></svg></span>Music</span>
             <span class="chip"><span class="ic t"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><rect x="3" y="5" width="18" height="12" rx="2"/><path d="M9 21h6"/></svg></span>TV</span>
-            <span class="chip dk"><i></i>Clicks: none · Knows the name: yes</span>
+            <span class="chip dk"><i></i>Knows the name: yes</span>
           </div>
         </div>
         <!-- 6 Postcard -->
